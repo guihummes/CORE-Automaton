@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="AUTOMATA — Hub Educacional de Teoria da Computação. Módulo Ativo: AUTOMATA:Turing." />
+  <title>AUTOMATA — Hub Educacional (Turing)</title>
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+</head>
+<body>
+  <div id="app-viewport" class="app-viewport">
+    <div id="app-shell" class="app-shell" role="application" aria-label="AUTOMATA Educational Hub">
+      <!-- Top Bar (Always Mounted) -->
+      <header id="topbar-root" class="topbar-slot"></header>
+
+      <!-- Main Screen Container: toggles between HubView and TuringGameScreen -->
+      <main id="main-root" class="main-slot">
+        <!-- HUB VIEW -->
+        <section id="hub-root" class="screen screen--hub" aria-label="AUTOMATA Hub"></section>
+
+        <!-- TURING GAME VIEW -->
+        <section id="game-root" class="screen screen--game is-hidden" aria-label="AUTOMATA:Turing">
+          <div id="stage-root" class="stage-slot"></div>
+          <div id="graph-root" class="graph-slot"></div>
+          <div id="controls-root" class="controls-slot"></div>
+          <div id="dialogue-root" class="dialogue-slot"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

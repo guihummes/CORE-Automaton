@@ -1,0 +1,36 @@
+{
+  "_comment": "Optional external assets map. Leave entries empty or omit them to use procedural SVG & Web Audio Synth fallbacks automatically.",
+  "sprites": {
+    "ore:U": "",
+    "ore:U*": "",
+    "ore:Th": "",
+    "ore:Th*": "",
+    "ore:X": "",
+    "ore:X*": "",
+    "ore:Ø": "",
+    "robot:idle": "",
+    "robot:talk": "",
+    "robot:happy": "",
+    "robot:alert": "",
+    "robot:think": ""
+  },
+  "audio": {
+    "bgm": {
+      "hub": "",
+      "reactor": ""
+    },
+    "sfx": {
+      "click": "",
+      "scan": "",
+      "laser": "",
+      "rewind": "",
+      "verify": "",
+      "move": "",
+      "error": "",
+      "accept": "",
+      "reject": "",
+      "levelComplete": "",
+      "hint": ""
+    }
+  }
+}

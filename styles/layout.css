@@ -1,0 +1,145 @@
+/* ==========================================================================
+   AUTOMATA — Mobile-First 9:16 Console Layout (Responsive Desktop Frame)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.35;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Outer Desktop Backdrop */
+.app-viewport {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0, 229, 255, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(124, 255, 58, 0.06), transparent 45%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    var(--bg-void);
+}
+
+/* 9:16 Mobile-First Console Shell */
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0d1522 0%, var(--bg-chassis) 100%);
+  overflow: hidden;
+}
+
+/* Desktop Bezel Frame */
+@media (min-width: 520px) and (min-height: 620px) {
+  .app-viewport {
+    padding: 12px;
+  }
+
+  .app-shell {
+    width: min(440px, calc((100vh - 24px) * 9 / 16));
+    min-width: 390px;
+    max-width: 450px;
+    height: min(860px, calc(100vh - 24px));
+    border-radius: 22px;
+    border: 2px solid #24354c;
+    box-shadow:
+      var(--shadow-chassis),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Slots */
+.topbar-slot {
+  flex: 0 0 auto;
+  z-index: 20;
+}
+
+.main-slot {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen.is-hidden {
+  display: none !important;
+}
+
+/* Hub Screen Scrolling */
+.screen--hub {
+  overflow-y: auto;
+  padding: var(--space-3);
+  gap: var(--space-3);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* Game Screen Vertical Stack (fits 100% of 9:16 without page scroll) */
+.screen--game {
+  padding: 6px 8px 8px;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.stage-slot {
+  flex: 0 0 auto;
+}
+
+.graph-slot {
+  flex: 1 1 140px;
+  min-height: 125px;
+  display: flex;
+  flex-direction: column;
+}
+
+.controls-slot {
+  flex: 0 0 auto;
+}
+
+.dialogue-slot {
+  flex: 0 0 auto;
+}
+
+/* Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
