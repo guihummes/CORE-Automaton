@@ -40,6 +40,7 @@ export class AutomaQuizzView {
 
     this._currentStickerFilter = 'all';
     this._previousScreenBeforeAlbum = 'screenTutorial';
+    this._mobileBriefingTab = 'hierarchy';
 
     this._state = this._createInitialState();
 
@@ -185,18 +186,20 @@ export class AutomaQuizzView {
         <div class="aq-header-left">
           <button type="button" id="aq-btnBackMenu" class="aq-hidden cyber-btn aq-btn-back-menu font-orbitron">
             <span>&#9668;</span>
-            <span>TELA INICIAL</span>
+            <span class="aq-label-desktop">TELA INICIAL</span>
+            <span class="aq-label-mobile">MENU</span>
           </button>
 
           <button type="button" id="aq-btnOpenAlbum" class="cyber-btn aq-btn-album font-orbitron">
             <span>🎫</span>
-            <span>ÁLBUM &amp; PLACAR</span>
+            <span class="aq-label-desktop">ÁLBUM &amp; PLACAR</span>
+            <span class="aq-label-mobile">ÁLBUM</span>
           </button>
         </div>
 
         <div class="aq-header-center">
-          <span class="aq-pulse-dot" aria-hidden="true"></span>
-          <span class="font-orbitron aq-brand-name">
+          <span class="aq-pulse-dot aq-hide-mobile" aria-hidden="true"></span>
+          <span class="font-orbitron aq-brand-name aq-hide-mobile">
             Automa<span class="aq-brand-accent">Quizz</span>
           </span>
 
@@ -209,12 +212,12 @@ export class AutomaQuizzView {
         </div>
 
         <div class="aq-header-right">
-          <span id="aq-headerDiffBadge" class="font-orbitron aq-diff-badge">VETERANO INF</span>
+          <span id="aq-headerDiffBadge" class="font-orbitron aq-diff-badge aq-hide-mobile">VETERANO INF</span>
 
           <button type="button" id="aq-btnToggleMusic" class="cyber-btn aq-btn-music font-orbitron"
             title="Ativar/Mutar Música & Efeitos">
             <span id="aq-musicIcon">🔊</span>
-            <span>MÚSICA</span>
+            <span class="aq-hide-mobile">MÚSICA</span>
             <span class="aq-eq" aria-hidden="true">
               <span class="eq-bar" id="aq-eq1"></span>
               <span class="eq-bar" id="aq-eq2"></span>
@@ -257,10 +260,20 @@ export class AutomaQuizzView {
             </div>
           </div>
 
+          <!-- Abas Mobile (ocultas no desktop >=960px, onde os 2 painéis ficam lado a lado) -->
+          <div class="aq-mobile-brief-tabs">
+            <button type="button" id="aq-briefTabHierarchy" data-brief-tab="hierarchy" class="aq-brief-tab font-orbitron is-active">
+              📚 HIERARQUIA (5 CLASSES)
+            </button>
+            <button type="button" id="aq-briefTabAlvaro" data-brief-tab="alvaro" class="aq-brief-tab font-orbitron">
+              👨‍🏫 PROF. ÁLVARO (DÚVIDAS)
+            </button>
+          </div>
+
           <!-- Grid: Hierarquia de Chomsky + NPC Prof. Álvaro -->
           <div class="aq-briefing-grid">
             <!-- Esquerda: 5 Classes -->
-            <div class="cyber-card aq-card-pad">
+            <div id="aq-panelHierarchy" class="cyber-card aq-card-pad aq-brief-panel is-mobile-active">
               <div class="aq-panel-head">
                 <h2 class="font-orbitron aq-panel-title">&gt; HIERARQUIA DAS LINGUAGENS FORMAIS</h2>
                 <div class="font-mono-tech aq-inclusion-pill">
@@ -326,7 +339,7 @@ export class AutomaQuizzView {
             </div>
 
             <!-- Direita: NPC Prof. Álvaro -->
-            <div class="cyber-card cyber-card-pink aq-card-pad" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div id="aq-panelAlvaro" class="cyber-card cyber-card-pink aq-card-pad aq-brief-panel aq-panel-alvaro">
               <div>
                 <div class="aq-panel-head aq-panel-head--pink">
                   <span class="font-orbitron aq-panel-title aq-panel-title--pink">&gt; PROF. ÁLVARO // AUTOMAQUIZZ</span>
@@ -826,6 +839,10 @@ export class AutomaQuizzView {
       btn.addEventListener('click', () => this._askProfessor(btn.dataset.topic));
     });
 
+    this._qa('[data-brief-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => this._switchMobileBriefingTab(btn.dataset.briefTab));
+    });
+
     this._qa('[data-diff]').forEach((btn) => {
       btn.addEventListener('click', () => this._selectDifficulty(btn.dataset.diff, true));
     });
@@ -960,6 +977,15 @@ export class AutomaQuizzView {
   }
 
   /* ==================== PROF. ÁLVARO DIALOGUES & EXPRESSIONS ==================== */
+
+  _switchMobileBriefingTab(tab) {
+    this._audio.playClick();
+    this._mobileBriefingTab = tab;
+    this._q('#aq-briefTabHierarchy')?.classList.toggle('is-active', tab === 'hierarchy');
+    this._q('#aq-briefTabAlvaro')?.classList.toggle('is-active', tab === 'alvaro');
+    this._q('#aq-panelHierarchy')?.classList.toggle('is-mobile-active', tab === 'hierarchy');
+    this._q('#aq-panelAlvaro')?.classList.toggle('is-mobile-active', tab === 'alvaro');
+  }
 
   _askProfessor(topic) {
     this._audio.playClick();

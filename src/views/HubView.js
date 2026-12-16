@@ -147,23 +147,20 @@ export class HubView {
           </button>
         </article>
 
-        <!-- COMING SOON MODULES -->
-        ${lockedModules
-          .map(
-            (mod) => `
-            <article class="module-card module-card--locked" aria-disabled="true">
-              <div class="module-card__header">
-                <div class="module-card__code">
-                  <span class="module-card__tag">${mod.code}</span>
-                  <span class="module-card__name">${t(mod.nameKey)}</span>
-                </div>
+        <!-- COMING SOON MODULES (Compact 3-Column Strip) -->
+        <div class="hub-locked-row">
+          ${lockedModules
+            .map(
+              (mod) => `
+              <article class="module-card module-card--locked module-card--mini" aria-disabled="true" title="${t(mod.nameKey)}">
+                <span class="module-card__tag">${mod.code}</span>
+                <span class="module-card__mini-name">${t(mod.nameKey)}</span>
                 <span class="module-card__status module-card__status--soon">${t('hub.status.soon')}</span>
-              </div>
-              <p class="module-card__desc">${t(mod.descKey)}</p>
-            </article>
-          `
-          )
-          .join('')}
+              </article>
+            `
+            )
+            .join('')}
+        </div>
       </div>
 
       <footer class="hub-footer">${t('hub.footer')}</footer>
