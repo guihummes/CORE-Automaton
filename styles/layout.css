@@ -72,6 +72,19 @@ body {
       var(--shadow-chassis),
       inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
+
+  /* Responsive wide console mode for full-arena modules like AutomaQuizz */
+  .app-shell.app-shell--wide {
+    width: min(1220px, calc(100vw - 24px));
+    min-width: 0;
+    max-width: 1220px;
+    height: calc(100vh - 24px);
+    border-radius: 18px;
+    border-color: rgba(0, 245, 212, 0.45);
+    box-shadow:
+      0 24px 80px rgba(0, 0, 0, 0.9),
+      0 0 32px rgba(0, 245, 212, 0.14);
+  }
 }
 
 /* Slots */

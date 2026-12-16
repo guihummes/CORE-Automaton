@@ -6,8 +6,9 @@ const DICTIONARIES = {
   'pt-BR': {
     // TopBar
     'topbar.hub': 'HUB',
-    'topbar.title.hub': 'AUTOMATA',
+    'topbar.title.hub': 'CORE:automaton',
     'topbar.title.turing': 'AUTOMATA:Turing',
+    'topbar.title.automaquizz': 'AutomaQuizz',
     'topbar.levelBadge': 'NV {num}',
     'topbar.langBtn': 'PT',
     'topbar.bgmTitle': 'Alternar Música (BGM)',
@@ -15,11 +16,15 @@ const DICTIONARIES = {
 
     // Hub
     'hub.eyebrow': 'LABORATÓRIO INTERATIVO DE COMPUTAÇÃO',
-    'hub.badge': 'v1.0',
-    'hub.desc': 'Explore modelos formais de computação operando máquinas industriais. Domine estados, transições e linguagens na prática.',
+    'hub.badge': 'v1.1',
+    'hub.desc': 'Explore modelos formais de computação operando máquinas industriais e desafios da Hierarquia de Chomsky.',
     'hub.modulesLabel': 'MÓDULOS DE AUTÔMATOS',
     'hub.status.soon': 'Em Breve',
     'hub.status.active': 'Ativo',
+    'hub.quiz.name': 'AutomaQuizz',
+    'hub.quiz.desc': 'Arena cyberpunk infinita de Linguagens Formais & Hierarquia de Chomsky (LR, LLC, LRec, LRE, LNRE) com o Prof. Álvaro e 50 adesivos colecionáveis.',
+    'hub.quiz.play': 'INICIAR AUTOMAQUIZZ ▶',
+    'hub.quiz.modes': '4 Protocolos · House 126 BPM',
     'hub.afd.name': 'Autômato Finito Determinístico',
     'hub.afd.desc': 'Reconhecimento de linguagens regulares sem memória auxiliar.',
     'hub.afn.name': 'Autômato Finito Não-Determinístico',
@@ -33,7 +38,7 @@ const DICTIONARIES = {
     'hub.mt.progress': '{done}/{total} Níveis',
     'hub.levelChip': 'NV {num}',
     'hub.levelCleared': '✓ OK',
-    'hub.footer': 'AUTOMATA HUB · MVC + ES6 · ZERO DEPENDÊNCIAS',
+    'hub.footer': 'CORE:automaton HUB · MVC + ES6 · ZERO DEPENDÊNCIAS',
 
     // Stage
     'stage.batch': 'LOTE {cur}/{total}',
@@ -110,8 +115,9 @@ const DICTIONARIES = {
   'en-US': {
     // TopBar
     'topbar.hub': 'HUB',
-    'topbar.title.hub': 'AUTOMATA',
+    'topbar.title.hub': 'CORE:automaton',
     'topbar.title.turing': 'AUTOMATA:Turing',
+    'topbar.title.automaquizz': 'AutomaQuizz',
     'topbar.levelBadge': 'LV {num}',
     'topbar.langBtn': 'EN',
     'topbar.bgmTitle': 'Toggle Music (BGM)',
@@ -119,11 +125,15 @@ const DICTIONARIES = {
 
     // Hub
     'hub.eyebrow': 'INTERACTIVE THEORY OF COMPUTATION LAB',
-    'hub.badge': 'v1.0',
-    'hub.desc': 'Master formal computation models by operating industrial machines. Practice states, transitions, and formal languages hands-on.',
+    'hub.badge': 'v1.1',
+    'hub.desc': 'Master formal computation models by operating industrial machines and Chomsky Hierarchy challenges.',
     'hub.modulesLabel': 'AUTOMATA MODULES',
     'hub.status.soon': 'Coming Soon',
     'hub.status.active': 'Active',
+    'hub.quiz.name': 'AutomaQuizz',
+    'hub.quiz.desc': 'Infinite cyberpunk Formal Languages & Chomsky Hierarchy quiz arena (LR, LLC, LRec, LRE, LNRE) featuring Prof. Álvaro and 50 collectible stickers.',
+    'hub.quiz.play': 'LAUNCH AUTOMAQUIZZ ▶',
+    'hub.quiz.modes': '4 Protocols · House 126 BPM',
     'hub.afd.name': 'Deterministic Finite Automaton',
     'hub.afd.desc': 'Regular language recognition without auxiliary memory.',
     'hub.afn.name': 'Non-Deterministic Finite Automaton',
@@ -137,7 +147,7 @@ const DICTIONARIES = {
     'hub.mt.progress': '{done}/{total} Levels',
     'hub.levelChip': 'LV {num}',
     'hub.levelCleared': '✓ OK',
-    'hub.footer': 'AUTOMATA HUB · MVC + ES6 · ZERO DEPENDENCIES',
+    'hub.footer': 'CORE:automaton HUB · MVC + ES6 · ZERO DEPENDENCIES',
 
     // Stage
     'stage.batch': 'BATCH {cur}/{total}',

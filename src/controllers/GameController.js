@@ -12,15 +12,19 @@ export class GameController {
    * @param {import('../models/TuringMachineModel.js').TuringMachineModel} deps.model
    * @param {import('../strategies/ToolBehavior.js').ToolBehaviorRegistry} deps.toolRegistry
    * @param {import('../views/HubView.js').HubView} deps.hubView
+   * @param {import('../modules/automaquizz/AutomaQuizzView.js').AutomaQuizzView} [deps.automaQuizzView]
+   * @param {HTMLElement} [deps.appShellEl]
    * @param {HTMLElement} deps.gameRootEl
    * @param {Array<object>} deps.levels
    */
-  constructor({ eventBus, i18n, model, toolRegistry, hubView, gameRootEl, levels }) {
+  constructor({ eventBus, i18n, model, toolRegistry, hubView, automaQuizzView = null, appShellEl = null, gameRootEl, levels }) {
     this._eventBus = eventBus;
     this._i18n = i18n;
     this._model = model;
     this._tools = toolRegistry;
     this._hubView = hubView;
+    this._automaQuizzView = automaQuizzView;
+    this._appShell = appShellEl;
     this._gameRoot = gameRootEl;
     this._levels = levels;
 
@@ -61,6 +65,10 @@ export class GameController {
   _bindEvents() {
     this._eventBus.on('hub:launchTuring', ({ levelIndex = 0 }) => {
       this.startLevel(levelIndex, 0);
+    });
+
+    this._eventBus.on('hub:launchAutomaQuizz', () => {
+      this.startAutomaQuizz();
     });
 
     this._eventBus.on('nav:goHub', () => {
@@ -160,13 +168,27 @@ export class GameController {
 
   showHub() {
     this._lastOverlayState = null;
+    this._automaQuizzView?.deactivate();
+    this._appShell?.classList.remove('app-shell--wide');
     this._gameRoot.classList.add('is-hidden');
     this._hubView.show();
     this._eventBus.emit('nav:changed', { mode: 'hub', levelNumber: null });
     this._eventBus.emit('audio:bgm', { track: 'hub' });
   }
 
+  startAutomaQuizz() {
+    this._lastOverlayState = null;
+    this._hubView.hide();
+    this._gameRoot.classList.add('is-hidden');
+    this._eventBus.emit('audio:stopBgm');
+    this._appShell?.classList.add('app-shell--wide');
+    this._eventBus.emit('nav:changed', { mode: 'automaquizz', levelNumber: null });
+    this._automaQuizzView?.activate();
+  }
+
   startLevel(levelIndex, batchIndex = 0) {
+    this._automaQuizzView?.deactivate();
+    this._appShell?.classList.remove('app-shell--wide');
     this._levelIndex = Math.max(0, Math.min(levelIndex, this._levels.length - 1));
     const level = this._levels[this._levelIndex];
     this._batchIndex = Math.max(0, Math.min(batchIndex, level.batches.length - 1));

@@ -20,6 +20,8 @@ import { StageView } from './views/StageView.js';
 import { AutomatonGraphView } from './views/AutomatonGraphView.js';
 import { ControlsView } from './views/ControlsView.js';
 import { DialogueView } from './views/DialogueView.js';
+import { AutomaQuizzStore } from './modules/automaquizz/AutomaQuizzStore.js';
+import { AutomaQuizzView } from './modules/automaquizz/AutomaQuizzView.js';
 import { GameController } from './controllers/GameController.js';
 
 async function bootstrap() {
@@ -42,17 +44,21 @@ async function bootstrap() {
   const model = new TuringMachineModel(eventBus);
   const toolRegistry = new ToolBehaviorRegistry();
 
-  // 5. Mount Views
+  // 5. Mount Views & Modules
+  const appShell = document.getElementById('app-shell');
   const topBarRoot = document.getElementById('topbar-root');
   const hubRoot = document.getElementById('hub-root');
   const gameRoot = document.getElementById('game-root');
+  const automaQuizzRoot = document.getElementById('automaquizz-root');
   const stageRoot = document.getElementById('stage-root');
   const graphRoot = document.getElementById('graph-root');
   const controlsRoot = document.getElementById('controls-root');
   const dialogueRoot = document.getElementById('dialogue-root');
 
+  const quizStore = new AutomaQuizzStore();
   new TopBarView(topBarRoot, eventBus, i18n);
-  const hubView = new HubView(hubRoot, eventBus, i18n, TURING_LEVELS);
+  const hubView = new HubView(hubRoot, eventBus, i18n, TURING_LEVELS, quizStore);
+  const automaQuizzView = new AutomaQuizzView(automaQuizzRoot, eventBus, quizStore);
   new StageView(stageRoot, eventBus, i18n, assetProvider, toolRegistry);
   new AutomatonGraphView(graphRoot, eventBus, i18n);
   new ControlsView(controlsRoot, eventBus, i18n);
@@ -65,6 +71,8 @@ async function bootstrap() {
     model,
     toolRegistry,
     hubView,
+    automaQuizzView,
+    appShellEl: appShell,
     gameRootEl: gameRoot,
     levels: TURING_LEVELS,
   });

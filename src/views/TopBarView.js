@@ -38,14 +38,22 @@ export class TopBarView {
 
   render() {
     const t = (k, p) => this._i18n.t(k, p);
-    const inGame = this._mode === 'turing';
+    const inTuring = this._mode === 'turing';
+    const inQuiz = this._mode === 'automaquizz';
+    const inModule = inTuring || inQuiz;
+
+    const brandHtml = inTuring
+      ? `AUTOMATA:<span class="topbar__title-accent">Turing</span>`
+      : inQuiz
+      ? `CORE:<span class="topbar__title-accent" style="color:#ff2a85">AutomaQuizz</span>`
+      : `CORE:<span class="topbar__title-accent">automaton</span>`;
 
     this._root.innerHTML = `
       <div class="topbar">
         <div class="topbar__left">
           <button
             type="button"
-            class="top-btn top-btn--hub ${inGame ? '' : 'is-hidden'}"
+            class="top-btn top-btn--hub ${inModule ? '' : 'is-hidden'}"
             data-action="go-hub"
             aria-label="${t('topbar.hub')}"
           >
@@ -53,15 +61,9 @@ export class TopBarView {
           </button>
 
           <div class="topbar__brand">
-            <span class="topbar__title">
-              ${
-                inGame
-                  ? `AUTOMATA:<span class="topbar__title-accent">Turing</span>`
-                  : `AUTOMATA`
-              }
-            </span>
+            <span class="topbar__title">${brandHtml}</span>
             ${
-              inGame && this._levelNumber
+              inTuring && this._levelNumber
                 ? `<span class="topbar__level-pill">${t('topbar.levelBadge', { num: this._levelNumber })}</span>`
                 : ''
             }
@@ -80,7 +82,7 @@ export class TopBarView {
 
           <button
             type="button"
-            class="top-btn top-btn--icon ${this._bgmEnabled ? '' : 'is-off'}"
+            class="top-btn top-btn--icon ${this._bgmEnabled ? '' : 'is-off'} ${inQuiz ? 'is-hidden' : ''}"
             data-action="toggle-bgm"
             title="${t('topbar.bgmTitle')}"
             aria-pressed="${this._bgmEnabled}"
@@ -90,7 +92,7 @@ export class TopBarView {
 
           <button
             type="button"
-            class="top-btn top-btn--icon ${this._sfxEnabled ? '' : 'is-off'}"
+            class="top-btn top-btn--icon ${this._sfxEnabled ? '' : 'is-off'} ${inQuiz ? 'is-hidden' : ''}"
             data-action="toggle-sfx"
             title="${t('topbar.sfxTitle')}"
             aria-pressed="${this._sfxEnabled}"

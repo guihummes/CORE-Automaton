@@ -16,7 +16,8 @@
   },
   "audio": {
     "bgm": {
-      "hub": "",
+      "hub": "./assets/audio/menu.wav",
+      "quizz": "./assets/audio/quizz.wav",
       "reactor": ""
     },
     "sfx": {

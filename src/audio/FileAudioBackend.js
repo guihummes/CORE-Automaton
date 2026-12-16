@@ -28,7 +28,8 @@ export class FileAudioBackend extends AudioBackend {
         if (ok) {
           const audio = new Audio(url);
           audio.loop = true;
-          audio.volume = 0.28;
+          audio.preload = 'auto';
+          audio.volume = 0.35;
           this._bgmTracks.set(id, audio);
         }
       })

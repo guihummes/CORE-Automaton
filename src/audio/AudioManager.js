@@ -44,6 +44,7 @@ export class AudioManager {
     this._eventBus.on('audio:sfx', ({ id }) => this.playSFX(id));
     this._eventBus.on('audio:voice', ({ mood }) => this.playVoiceBlip(mood));
     this._eventBus.on('audio:bgm', ({ track }) => this.playBGM(track));
+    this._eventBus.on('audio:stopBgm', () => this.stopBGM());
     this._eventBus.on('ui:toggleBgm', () => this.toggleBGM());
     this._eventBus.on('ui:toggleSfx', () => this.toggleSFX());
   }
